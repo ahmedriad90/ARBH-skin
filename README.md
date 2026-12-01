@@ -5,4 +5,4 @@ Install (Telnet/SSH on the receiver):
 
     wget -qO- https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/install.sh | sh
 
-Each update: new IPK in releases/ and the `version` file bumped.
+Each update: new IPK in the repo root and the `version` file bumped.

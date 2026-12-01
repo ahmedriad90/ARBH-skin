@@ -6,7 +6,7 @@ set -e
 VER=$(wget -qO- "$BASE/version" | tr -d '\r\n ')
 [ -n "$VER" ] || { echo "cannot read version"; exit 1; }
 F="enigma2-plugin-skins-arbh_${VER}_all.ipk"
-wget -O "/tmp/$F" "$BASE/releases/$F"
+wget -O "/tmp/$F" "$BASE/$F"
 opkg install --force-reinstall "/tmp/$F"
 rm -f "/tmp/$F"
 echo "ARBH $VER installed. Rebooting enigma2..."
