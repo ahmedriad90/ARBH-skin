@@ -1,0 +1,43 @@
+ARBH skin for OpenBH / OE-A (Vu+ Uno4K SE, Dreambox Two)
+
+Current build: 1.7.5-r855   (ipk: enigma2-plugin-skins-arbh_1.7.5-r855_all.ipk)
+md5: e2c030be3aa4f87a766964ea112ebca8
+
+Repository layout (all in the repository root, branch main):
+  version                                      -> ONE line, exactly:  1.7.5-r845
+  enigma2-plugin-skins-arbh_1.7.5-r845_all.ipk -> the build itself (name must match exactly)
+  install.sh                                   -> the one-liner installer
+  README                                       -> this file
+
+Install from telnet:
+  wget -qO- https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/install.sh | sh
+
+Install by hand:
+  wget -O /tmp/enigma2-plugin-skins-arbh_1.7.5-r845_all.ipk \
+    https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/enigma2-plugin-skins-arbh_1.7.5-r845_all.ipk
+  opkg install --force-reinstall /tmp/enigma2-plugin-skins-arbh_1.7.5-r845_all.ipk
+then a full reboot (the skin is read once at GUI start).
+
+Notes:
+- The "version" file must hold the version alone. install.sh deletes newlines, so any second line
+  (for example md5=...) is appended to the file name and the download 404s.
+- Replaces: enigma2-plugin-extensions-xtraevent (the skin ships its own copy).
+- Builds are receiver-unverified unless stated otherwise.
+- Rollback: install the previous ipk the same way (r843 / r842 / r841 / r840 / r839 / r838 links are kept in the chat).
+
+Changes in r845 (skin.xml only):
+- SecondInfoBar backdrop artworkZoom 1.2 -> 1.0 (shows 62% of the image height, heads visible).
+- SecondInfoBar badges (HD, 16:9, DD, SUB, TXT, CA): each has its own 1 px box (widgetBorder).
+
+Changes in r844:
+- NEXT title/poster and the COMING UP strip: channel reference is now taken from source.serviceref when
+  source.service is not a service reference (session.CurrentService). Files: ARBHArtwork.py,
+  ARBHPosterStrip.py, ARBHEventCache.py.
+- SecondInfoBar position -32,0 -> 0,0 (true 32 px margins on both sides, backdrop covers full width).
+- About screen: new "Skin version" row under Runtime, read from the installed package version.
+
+Changes in r842 (skin.xml only):
+- Front display screens use a plain Label instead of RollerCharLCD (fixes the scroll_speed crash).
+
+Changes in r841 (skin.xml only, SecondInfoBar):
+- 32 px side margins, equal 916 px cards, 24 px gaps, 7-poster strip (96x144, pitch 140).
