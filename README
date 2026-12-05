@@ -1,0 +1,136 @@
+ARBH skin for OpenBH / OE-A (Vu+ Uno4K SE, Dreambox Two)
+
+Current build: 1.7.5-r879   (ipk: enigma2-plugin-skins-arbh_1.7.5-r879_all.ipk)
+
+New in r879 (four changes):
+1. Directory lists (ChannelSelection opened into a folder): after leaving a directory, the renderer
+   ARBHDirectoryCompact put the legacy channel100-row.png / channel100-selected.png pair back on the
+   list. Both are 900x100 and the separator line of the first sits at y=97/98, so in a shorter row the
+   separators were clipped away and only the band still drew. The return path now restores the row
+   pictures from the list widget's own skin attributes (backgroundPixmap, selectionPixmap,
+   selectionPixmapLarge), with the new 900x116 names as fallback.
+2. Channel list rows: itemHeight / itemHeightTwoLine 94 -> 116, the list 900x700 -> 900x696, so six
+   rows fill the list exactly and the 4 px strip under the last row is gone. New band
+   connected/arbh-band-900x116.png (fill 17,58,82 at alpha 140, one 1 px line 74,90,102 at alpha 170
+   along the top edge) and arbh-row-separator.png regenerated at 900x116 with its line at y=0.
+   arbh-band-900x94.png is removed.
+3. First infobar banner: 480x89 at 1352,599 -> 660x123 at 1172,565. The right edge stays at 1832 and
+   the bottom edge stays at 688, 22 px above the infobar panel at y=710. Only that one widget changed;
+   no other element of the InfoBar screen touches the new rectangle.
+4. Second infobar NO BANNER card (972,440 916x206): the ePixmap now carries transparent="1" and
+   alphatest="blend", and the frame eLabel carries alphaBlend="1", so the card is drawn through the
+   alpha path instead of the opaque one.
+
+New in r878 (three changes):
+1. First infobar (InfoBar): the event banner moved down 30 px, position="1352,569" -> "1352,599"
+   (size 480,89 unchanged), so the gap between the bottom of the banner (688) and the top edge of the
+   infobar panel (710) is 22 px instead of 52 px.
+2. Second infobar (SecondInfoBar), the 972,440 916x206 box: the banner is now fed by session.Event_Now
+   with nextEvent="0", so it shows the CURRENT event's banner, the same one the first infobar shows.
+   The ARBHArtwork backdrop widget that used to sit over that box is gone: it searched <root>/backdrop
+   and <root>/backdrop/dummy and drew a cover image across the whole 916x206 area at zPosition 2,
+   hiding the NO BANNER card. The box is now three elements only: the NO BANNER ePixmap at zPosition 1,
+   the banner at zPosition 3, the border eLabel at zPosition 4. When the event has no banner the
+   artwork widget hides itself and the NO BANNER card is what remains visible.
+3. Channel list band: the list widget carries selectionPixmap="connected/arbh-band-900x94.png" and
+   selectionPixmapLarge="connected/arbh-band-900x94.png", a new 900x94 band image (fill 17,58,82 at
+   alpha 140, one 1 px line 74,90,102 at alpha 170 along the top edge). arbh-row-separator.png is now
+   900x94 with its single line at y=0 (56,61,65), the rest transparent.
+Note: arbh-row-selected.png (900x86) is still shipped but no longer referenced by the skin.
+
+New in r877 (rollback to r870 + three kept fixes):
+1. r870 is the base again: the selected row band comes from backgroundColorSelected="#00113a52" (a flat
+   colour, no selection pixmap), the row separators come from backgroundPixmap, and the show path is the
+   original r870 refill (resetRoot), with no visual-mode or item-height override.
+2. Kept from r871: the banner panel paints (backgroundColor="#000f1216" with alphaBlend="1"), the NO BANNER
+   slot is an ePixmap with alphatest="blend", and the channel list event line is Regular;20.
+3. Everything r871-r874 added to the list widget is gone: no selectionPixmap, no selectionPixmapLarge, no
+   setRoot()/setMode()/setVisualMode() call from the refresh widget.
+
+New in r869 (channel list only, attributes and code, no image in the list):
+1. selectionPixmap removed from the list widget: while it was set the listbox used that pixmap for the
+   selected row instead of the background colour, and the pixmap only painted after a re-show. The band
+   now comes from backgroundColorSelected="#00113a52", opaque, from the first frame.
+2. backgroundPixmap removed as well, and the separators now come from the list's own service border:
+   ServiceBorderColor="#00383d41", ServiceBorderWidth="1". The old border colour was epg-borderlines
+   (#1abdbdbd, about ten percent opacity), which is why the separators were invisible.
+3. ARBHListRefresh keeps its one-line log to /tmp/arbh-refresh.log so the box can say what it did.
+
+New in r868 (second-infobar banner slot only):
+1. The banner is now really fitted inside its slot. show_image for kind=banner passed
+   setPixmapScale(4|8|16|64), which carries no BT_SCALE and no BT_KEEP_ASPECT_RATIO, so the picture
+   was drawn at its own size and clipped by the slot (the cropped band). It now passes
+   BT_SCALE | BT_KEEP_ASPECT_RATIO | BT_HALIGN_CENTER | BT_VALIGN_CENTER.
+2. A banner slot searches only <root>/banner, never <root>/banner/dummy (xtraEvent's generic
+   placeholder pictures), so only real banner art can reach it.
+3. If the picture found is not banner-shaped (width <= height) the widget draws nothing at all, so
+   the NO BANNER label underneath shows instead of a cropped poster.
+4. The plate behind the banner is dead opaque (#000f1216 with alphaBlend) so nothing from the
+   picture underneath can bleed through the slot.
+
+New in r867 (channel list first paint only):
+ARBHListRefresh now refills the list the way the colour keys do instead of only repainting it:
+first it calls the list's resetRoot (which re-sorts and restores the selected index), then
+setRoot(getRoot(), False) as the first fallback, then the list's own setRoot, and only as a last
+resort toggles the selection enable. It runs once per screen show, 400 ms after the screen appears,
+saves and restores the selected index, and touches no list content, image or overlay.
+
+New in r866 (second infobar and the strip, nothing else):
+1. The second-infobar banner widget now reads session.CurrentService with nextEvent="1" instead of
+   session.Event_Next, so it has a channel reference to look the next event up with.
+2. ARBHArtwork.event_title falls back to the channel on screen (session.nav) when its source is an
+   Event source with no reference, so a next-event picture can be found at all.
+3. Z-order in that panel: plate z1, NO BANNER / ARBH text z2, banner z3, border z4, so the text is
+   no longer buried under the plate.
+4. NEXT card title now comes from ARBHNextEvents with nxtPart="title" fed by session.CurrentService;
+   the card keeps its layout, size and font, and the time stays on its own line.
+5. ARBHListRefresh: a 1x1 transparent widget on ChannelSelection that asks the list for one repaint
+   400 ms after the screen shows, so the selection band and the row separators are there on the
+   first paint instead of after a bouquet switch. No image, no overlay, list content untouched.
+6. COMING UP strip stripHold 3600000 -> 4000 ms (it was clamped to 20000 anyway), so it pages
+   every 4 seconds instead of holding.
+7. COMING UP strip paging: a refresh that finds the same events no longer restarts the hold. When
+   only a poster file appeared or the slot count moved, the strip rebuilds in place and keeps its
+   phase, its offset and what is left of the hold, so a running hold always finishes and a slide
+   that is mid-way survives the refresh. The strip only pages when there are more events than one
+   page (n > stripPage); with 3 events on a channel there is nothing to page.
+
+New in r865 (only this, nothing else):
+The three soft-fade ePixmaps that r864 dropped from the ChannelSelection screen are back:
+   ePixmap 1048,119 778x476 connected/channel819-backdrop-fade.png (dim layer over the ON NOW
+   backdrop so the event text stays readable), and ePixmap 1058,624 / 1736,624 76x225
+   connected/strip-fade-l.png and strip-fade-r.png (soft left/right fade on the COMING UP strip).
+Every other r864 change is untouched: the list, the second infobar, the fonts and all other
+screens are exactly as in r864.
+Also in r865: the first-infobar banner moved from y 609 to y 569 (x 1352, size 480x89 unchanged).
+
+New in r864:
+1. Channel list rebuilt to the approved design. Skin attributes only, no renderer, no overlay:
+   itemHeight / itemHeightTwoLine 94 (renders as a 108 px row on the receiver),
+   serviceNameFont Regular;26, serviceInfoFont Regular;24, progressBarWidth 90,
+   progressbarHeight 4, border 0. The bar starts at the channel name's x and the event title
+   follows it; the core puts the title 16 px after the bar, so the title lands at x 368.
+2. Row separators: a 1x108 PNG that is fully transparent except one 1 px line (#383d41) at the
+   bottom, set as backgroundPixmap of the list. It is the only way Enigma2 draws a rule between
+   rows. Nothing decorative, no cover, no layer over the rows.
+3. Selected row: full list width, filled #113a52, 1 px #4a5a66 outline. Delivered as
+   selectionPixmap (900x86) because Enigma2 draws that outline from a pixmap only.
+4. Everything else in the list stayed text: no cards, no frames, no graphics; SD/HD chip white
+   on the right above the remaining minutes; picons untouched (the skin draws no background
+   behind them, so a black box can only come from the picon files themselves).
+5. Positioner setup: the rotor readout moved into a glass container at 220,831 1480x38 aligned
+   with the SNR axis, so it no longer runs over the panel edge.
+6. xtraEvent setup screen: the static FILM2 placeholder image is gone. The screen now carries the
+   plugin's own Picture and Picture2 widgets, so the real poster the plugin loads is shown, and
+   the counter labels sit below it.
+7. First infobar banner: 190x35 at 1642,622 -> 480x89 at 1352,609.
+8. Second infobar banner slide: the NO BANNER PNG is gone. It is now a dark plate with the text
+   "NO BANNER" (#63c5fa) and "ARBH" under it, drawn as labels.
+9. ARBHArtwork: a banner is fitted inside its slot instead of being cover-cropped. The cover
+   child was not clipped by the widget, so a banner bled over the strip around the slot.
+10. xtraEvent auto-fetch: the bqts_auto gate no longer blocks the fetch when no bouquet list was
+    ever saved (the setup screen has no screen that writes it). The title on screen is fetched
+    immediately; the 6 h recheck is replaced by a 90 s retry for the same title.
+11. ARBHArtwork reads xtraEvent's cache with an empty loc (relative 'xtraEvent/...' path) too.
+
+Still receiver-unverified. Not installed on any box by the build.
