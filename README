@@ -1,0 +1,56 @@
+ARBH skin for OpenBH / OE-A (Vu+ Uno4K SE, Dreambox Two)
+
+Current build: 1.7.5-r860   (ipk: enigma2-plugin-skins-arbh_1.7.5-r860_all.ipk)
+md5: 309bf3bb795cb9d3c5e1285e816ed396
+
+New in r860 (channel list back to the r857 look, plus the SecondInfoBar banner slot):
+- Channel list: the r858 second-line renderer (ARBHListSecondLine) is removed from the screen and
+  from the package. The list is drawn by enigma2 itself again, exactly as in r857:
+  progressbarHeight back to 4, no extra widget, no core colours touched at runtime.
+  Reason: on the receiver the list came up completely empty (no rows, no names, no bar, video
+  showing through). The safest state is the r857 one, which is the last list known to work.
+- SecondInfoBar banner slot (972,440 916x206): the slot now sits on an opaque panel
+  (#00090b0d, 1 px #585858 frame), so the backdrop artwork can never leak through it. The banner
+  artwork draws on top of that panel, the 1 px frame stays on top of everything.
+- xtraEvent: BANNER now defaults to ON, so banners are fetched automatically like posters
+  (an existing settings entry keeps whatever value it already has).
+
+Kept from r858/r857:
+- Channel list: ON NOW title no longer scrolls (static, ellipsised), COMING UP strip no longer
+  advances by itself, ARBHChannelProgress overlay gone, original event colours.
+- SecondInfoBar: TRANSPONDER line 560 px, banner slide without the old backdrop widget.
+- xtraEvent highlight-fetch debounce 1.2 s, Arabic part-marker search fix,
+  first-infobar banner 1392,587 440x81.
+
+Repository layout (all in the repository root, branch main):
+  version                                      -> ONE line, exactly:  1.7.5-r860
+  enigma2-plugin-skins-arbh_1.7.5-r860_all.ipk -> the build itself (name must match exactly)
+  install.sh                                   -> the one-liner installer
+  README                                       -> this file
+
+Install from telnet:
+  wget -qO- https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/install.sh | sh
+
+Install by hand:
+  wget -O /tmp/enigma2-plugin-skins-arbh_1.7.5-r860_all.ipk \
+    https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/enigma2-plugin-skins-arbh_1.7.5-r860_all.ipk
+  opkg install --force-reinstall /tmp/enigma2-plugin-skins-arbh_1.7.5-r860_all.ipk
+then a full reboot (the skin is read once at GUI start).
+
+Notes:
+- The "version" file must hold the version alone (install.sh deletes newlines).
+- Replaces: enigma2-plugin-extensions-xtraevent (the skin ships its own copy).
+- Do not install r858: it does not boot. r859 boots but its channel list is empty.
+- Builds are receiver-unverified unless stated otherwise.
+
+Changes in r859: boot fix only (the r858 renderer put a plain number into onLayoutFinish, which
+enigma2 exec()s at screen build time).
+
+Changes in r857: channel-list overlay removed, xtraEvent debounce 1.2 s, Arabic part-marker
+search fix, first-infobar banner slot 1392,587 440x81.
+
+Changes in r856: ARHistory settings page only.
+Changes in r845: SecondInfoBar backdrop zoom 1.0, per-badge 1 px boxes.
+Changes in r844: NEXT/COMING UP use source.serviceref; SecondInfoBar 0,0; About skin version row.
+Changes in r842: front display screens use Label instead of RollerCharLCD.
+Changes in r841: SecondInfoBar 32 px margins, 916 px cards, 24 px gaps, 7-poster strip.
