@@ -1,0 +1,34 @@
+ARBH skin for OpenBH / OE-A (Vu+ Uno4K SE, Dreambox Two)
+
+Current build: 1.7.5-r864   (ipk: enigma2-plugin-skins-arbh_1.7.5-r864_all.ipk)
+
+New in r864:
+1. Channel list rebuilt to the approved design. Skin attributes only, no renderer, no overlay:
+   itemHeight / itemHeightTwoLine 94 (renders as a 108 px row on the receiver),
+   serviceNameFont Regular;26, serviceInfoFont Regular;24, progressBarWidth 90,
+   progressbarHeight 4, border 0. The bar starts at the channel name's x and the event title
+   follows it; the core puts the title 16 px after the bar, so the title lands at x 368.
+2. Row separators: a 1x108 PNG that is fully transparent except one 1 px line (#383d41) at the
+   bottom, set as backgroundPixmap of the list. It is the only way Enigma2 draws a rule between
+   rows. Nothing decorative, no cover, no layer over the rows.
+3. Selected row: full list width, filled #113a52, 1 px #4a5a66 outline. Delivered as
+   selectionPixmap (900x86) because Enigma2 draws that outline from a pixmap only.
+4. Everything else in the list stayed text: no cards, no frames, no graphics; SD/HD chip white
+   on the right above the remaining minutes; picons untouched (the skin draws no background
+   behind them, so a black box can only come from the picon files themselves).
+5. Positioner setup: the rotor readout moved into a glass container at 220,831 1480x38 aligned
+   with the SNR axis, so it no longer runs over the panel edge.
+6. xtraEvent setup screen: the static FILM2 placeholder image is gone. The screen now carries the
+   plugin's own Picture and Picture2 widgets, so the real poster the plugin loads is shown, and
+   the counter labels sit below it.
+7. First infobar banner: 190x35 at 1642,622 -> 480x89 at 1352,609.
+8. Second infobar banner slide: the NO BANNER PNG is gone. It is now a dark plate with the text
+   "NO BANNER" (#63c5fa) and "ARBH" under it, drawn as labels.
+9. ARBHArtwork: a banner is fitted inside its slot instead of being cover-cropped. The cover
+   child was not clipped by the widget, so a banner bled over the strip around the slot.
+10. xtraEvent auto-fetch: the bqts_auto gate no longer blocks the fetch when no bouquet list was
+    ever saved (the setup screen has no screen that writes it). The title on screen is fetched
+    immediately; the 6 h recheck is replaced by a 90 s retry for the same title.
+11. ARBHArtwork reads xtraEvent's cache with an empty loc (relative 'xtraEvent/...' path) too.
+
+Still receiver-unverified. Not installed on any box by the build.
