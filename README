@@ -1,0 +1,62 @@
+ARBH skin for OpenBH / OE-A (Vu+ Uno4K SE, Dreambox Two)
+
+Current build: 1.7.5-r858   (ipk: enigma2-plugin-skins-arbh_1.7.5-r858_all.ipk)
+md5: ff09cc5f72f743fd8407fd44568dc561
+
+New in r858 (speed first):
+- Channel list, second line: drawn again by the skin (ARBHListSecondLine) at the approved
+  geometry - rounded progress bar 99x6 in accent #2f7df6 at x=251 (+61 from the row top) and the
+  programme name at x=376. The core's own event text and bar are switched off.
+  Cost per key press: two colour changes. Nothing else. The page is read once (7 rows), the bar
+  lengths refresh once a minute from the times already read.
+- Channel list: the ON NOW title no longer scrolls (static, ellipsised) and the COMING UP strip
+  no longer advances by itself, so nothing moves while you browse.
+- Channel list: the old heavy overlay (ARBHChannelProgress) is gone from the package.
+- SecondInfoBar: the extra backdrop widget in the banner slide is removed (it drew a cropped
+  video frame over the slide), so the slide is: NO BANNER graphic -> banner -> 1 px frame.
+  The TRANSPONDER line is narrowed to 560 px so it cannot run into the CAID column.
+- Kept from r857: channel-list overlay removal and the original event colours, xtraEvent
+  highlight-fetch debounce 1.2 s, Arabic part-marker search fix, first-infobar banner
+  1392,587 440x81.
+
+Repository layout (all in the repository root, branch main):
+  version                                      -> ONE line, exactly:  1.7.5-r858
+  enigma2-plugin-skins-arbh_1.7.5-r858_all.ipk -> the build itself (name must match exactly)
+  install.sh                                   -> the one-liner installer
+  README                                       -> this file
+
+Install from telnet:
+  wget -qO- https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/install.sh | sh
+
+Install by hand:
+  wget -O /tmp/enigma2-plugin-skins-arbh_1.7.5-r858_all.ipk \
+    https://raw.githubusercontent.com/ahmedriad90/ARBH-skin/main/enigma2-plugin-skins-arbh_1.7.5-r858_all.ipk
+  opkg install --force-reinstall /tmp/enigma2-plugin-skins-arbh_1.7.5-r858_all.ipk
+then a full reboot (the skin is read once at GUI start).
+
+Notes:
+- The "version" file must hold the version alone. install.sh deletes newlines, so any second line
+  (for example md5=...) is appended to the file name and the download 404s.
+- Replaces: enigma2-plugin-extensions-xtraevent (the skin ships its own copy).
+- Builds are receiver-unverified unless stated otherwise.
+- Rollback: install the previous ipk the same way (older builds are kept in the chat).
+
+Changes in r857: channel-list overlay removed (list drawn by enigma2 again, original event
+colours), xtraEvent highlight-fetch debounce 0.4 s -> 1.2 s, Arabic part-marker search fix,
+first-infobar banner slot 1392,587 440x81.
+
+Changes in r856: ARHistory settings page only. The developer name now sits in the header, the
+header spacing and dividers match the History Zap header, and the setting rows are taller
+(84 px, font 38) with new row images.
+
+Changes in r845 (skin.xml only):
+- SecondInfoBar backdrop artworkZoom 1.2 -> 1.0 (shows 62 percent of the image height).
+- SecondInfoBar badges (HD, 16:9, DD, SUB, TXT, CA): each has its own 1 px box.
+
+Changes in r844: NEXT title/poster and the COMING UP strip take the channel reference from
+source.serviceref; SecondInfoBar position 0,0; About screen "Skin version" row.
+
+Changes in r842 (skin.xml only): front display screens use a plain Label instead of RollerCharLCD.
+
+Changes in r841 (skin.xml only): SecondInfoBar 32 px side margins, 916 px cards, 24 px gaps,
+7-poster strip (96x144, pitch 140).
